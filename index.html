@@ -4,9 +4,10 @@
     <meta name="google-site-verification" content="7t2xyquhGgNPBbrMNp9ZSNdeuIBoxhZ888sbj5JCgjw" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ObbyList - Ranking de Tiered Obbies & Towers</title>
+    <title>ObbyList - Ranking Tiered Obbies & Towers</title>
     
 
+    
     <style>
         :root {
             --bg-dark: #121417;
@@ -1523,7 +1524,7 @@
 
     <header>
         <div class="logo" onclick="showTab('list', 'tower-main')">
-            OBBY<span>LIST</span> <small>Beta v1.2.2</small>
+            OBBY<span>LIST</span> <small>Beta v1.2.3</small>
         </div>
 
         <nav>
@@ -1533,14 +1534,14 @@
                 </button>
                 <div class="dropdown-menu">
                     <div class="dropdown-group-label">Tower</div>
-                    <button class="dropdown-item" onclick="showTab('list', 'tower-main')">Main List (Top 7)</button>
-                    <button class="dropdown-item" onclick="showTab('list', 'tower-legacy')">Legacy List (#8+)</button>
+                    <button class="dropdown-item" onclick="showTab('list', 'tower-main')" data-i18n="dd_tower_main">Main List (Top 50)</button>
+                    <button class="dropdown-item" onclick="showTab('list', 'tower-legacy')" data-i18n="dd_tower_legacy">Legacy List (#51+)</button>
                     <div class="dropdown-group-label">Obbys</div>
-                    <button class="dropdown-item" onclick="showTab('list', 'obby-main')">Main List (Obbys)</button>
-                    <button class="dropdown-item" onclick="showTab('list', 'obby-legacy')">Legacy List (Obbys)</button>
+                    <button class="dropdown-item" onclick="showTab('list', 'obby-main')" data-i18n="dd_obby_main">Main List (Obbys)</button>
+                    <button class="dropdown-item" onclick="showTab('list', 'obby-legacy')" data-i18n="dd_obby_legacy">Legacy List (Obbys)</button>
                     <div class="dropdown-group-label">Info</div>
-                    <button class="dropdown-item" onclick="showTab('rules')">Guidelines / Reglas</button>
-                    <button class="dropdown-item" onclick="showTab('updates')">Actualizaciones</button>
+                    <button class="dropdown-item" onclick="showTab('rules')" data-i18n="dd_rules">Guidelines / Reglas</button>
+                    <button class="dropdown-item" onclick="showTab('updates')" data-i18n="dd_updates">Actualizaciones</button>
                 </div>
             </div>
 
@@ -1561,16 +1562,16 @@
                 <div class="subnav-group-box tower-group">
                     <div class="subnav-group-header">Tower</div>
                     <div class="list-subnav">
-                        <button class="list-subnav-btn active" id="subnav-tower-main" onclick="showTab('list', 'tower-main')">Main List (Top 7)</button>
-                        <button class="list-subnav-btn" id="subnav-tower-legacy" onclick="showTab('list', 'tower-legacy')">Legacy List</button>
+                        <button class="list-subnav-btn active" id="subnav-tower-main" onclick="showTab('list', 'tower-main')" data-i18n="sub_main">Main List</button>
+                        <button class="list-subnav-btn" id="subnav-tower-legacy" onclick="showTab('list', 'tower-legacy')" data-i18n="sub_legacy">Legacy List</button>
                     </div>
                 </div>
 
                 <div class="subnav-group-box obbys-group">
                     <div class="subnav-group-header">Obbys</div>
                     <div class="list-subnav">
-                        <button class="list-subnav-btn" id="subnav-obby-main" onclick="showTab('list', 'obby-main')">Main List</button>
-                        <button class="list-subnav-btn" id="subnav-obby-legacy" onclick="showTab('list', 'obby-legacy')">Legacy List</button>
+                        <button class="list-subnav-btn" id="subnav-obby-main" onclick="showTab('list', 'obby-main')" data-i18n="sub_main">Main List</button>
+                        <button class="list-subnav-btn" id="subnav-obby-legacy" onclick="showTab('list', 'obby-legacy')" data-i18n="sub_legacy">Legacy List</button>
                     </div>
                 </div>
             </div>
@@ -1595,15 +1596,15 @@
                         <p data-i18n="editors_desc">Contacta a cualquiera de los editores si tienes problemas con la lista o quieres sugerir un cambio de puesto.</p>
                         <ul class="editors-list">
                             <li><strong>Wolfyter</strong> • Owner & List Admin</li>
-                            <li><strong>ObbyMod1</strong> • Tier Reviewer</li>
-                            <li><strong>ObbyMod2</strong> • Record Verifier</li>
+                            <li><strong>None</strong> • Tier Reviewer</li>
+                            <li><strong>None</strong> • Record Verifier</li>
                         </ul>
                     </aside>
 
                     <aside class="discord-widget-box">
                         <div class="discord-widget-header">
-                            <h3>Discord Oficial</h3>
-                            <span class="coming-soon-badge">Coming Soon</span>
+                            <h3 data-i18n="discord_title">Discord Oficial</h3>
+                            <span class="coming-soon-badge" data-i18n="coming_soon">Coming Soon</span>
                         </div>
                         <iframe src="https://discord.com/widget?id=1428179469524009063&theme=dark" width="100%" height="380" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
                     </aside>
@@ -1621,7 +1622,7 @@
             <div class="section-header">
                 <div>
                     <h2 id="stats-header-title">Stats Viewer - Internacional</h2>
-                    <p data-i18n="stats_subtitle">Selecciona un jugador de la lista izquierda para inspeccionar su perfil completo y niveles completados.</p>
+                    <p data-i18n="stats_subtitle">Selecciona un jugador de la lista izquierda para inspeccionar su perfil completo, Towers y Obbys.</p>
                 </div>
             </div>
 
@@ -1629,13 +1630,13 @@
                 <!-- COLUMNA IZQUIERDA: BUSCADOR Y LISTA -->
                 <div class="panel-box">
                     <div class="stats-mode-tabs">
-                        <button type="button" class="stats-mode-btn active" id="stats-mode-all" onclick="setStatsLeaderboardMode('all')">Global</button>
+                        <button type="button" class="stats-mode-btn active" id="stats-mode-all" onclick="setStatsLeaderboardMode('all')" data-i18n="mode_global">Global</button>
                         <button type="button" class="stats-mode-btn" id="stats-mode-tower" onclick="setStatsLeaderboardMode('tower')">Towers</button>
                         <button type="button" class="stats-mode-btn obby-tab" id="stats-mode-obby" onclick="setStatsLeaderboardMode('obby')">Obbys</button>
                     </div>
                     <div class="sidebar-search-wrap">
                         <input type="text" id="playerSearchInput" placeholder="Buscar jugador..." oninput="renderStatsSidebar()">
-                        <button type="button" class="sidebar-search-clear" title="Limpiar búsqueda" onclick="clearPlayerSearch()">✕</button>
+                        <button type="button" class="sidebar-search-clear" id="clearSearchBtn" title="Limpiar búsqueda" onclick="clearPlayerSearch()">✕</button>
                     </div>
                     <div class="player-list-scroll" id="player-sidebar-list"></div>
                 </div>
@@ -1733,7 +1734,7 @@
                         <select id="obbySelect" required></select>
                     </div>
                     <div class="form-group">
-                        <label for="playerFps">FPS utilizados en la run:</label>
+                        <label for="playerFps" data-i18n="lbl_fps">FPS utilizados en la run:</label>
                         <input type="text" id="playerFps" placeholder="Ej. 60 FPS, 120 FPS, 240 FPS" required>
                     </div>
                     <div class="form-group">
@@ -1741,7 +1742,7 @@
                         <input type="url" id="videoUrl" placeholder="https://youtube.com/watch?v=...">
                     </div>
                     <div class="form-group">
-                        <label for="rawFootageUrl">Raw Footage (Link de video sin editar / grabación completa):</label>
+                        <label for="rawFootageUrl" data-i18n="lbl_raw">Raw Footage (Link de video sin editar / grabación completa):</label>
                         <input type="url" id="rawFootageUrl" placeholder="https://drive.google.com/... o https://youtube.com/watch?v=...">
                     </div>
                     <button type="submit" class="btn-primary" data-i18n="btn_submit_record">Registrar Récord en la Lista</button>
@@ -1750,23 +1751,32 @@
             </div>
 
             <div class="form-box">
-                <h3 style="margin-bottom: 0.4rem;">Panel de Administrador (Exportar Datos)</h3>
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.8rem;">
-                    Cuando pruebes récords nuevos y quieras guardarlos definitivamente en tu web para subirlos a GitHub, haz clic en exportar y reemplaza los bloques <code>defaultTowers</code> y <code>defaultObbysList</code> en tu archivo.
+                <h3 style="margin-bottom: 0.4rem;" data-i18n="admin_title">Panel de Administrador (Exportar Datos)</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.8rem;" data-i18n="admin_desc">
+                    Cuando pruebes récords nuevos y quieras guardarlos definitivamente en tu web para subirlos a GitHub, haz clic en exportar y reemplaza los bloques defaultTowers y defaultObbysList en tu archivo.
                 </p>
-                <button type="button" class="btn-secondary" onclick="exportData()">Copiar código actualizado</button>
-                <button type="button" class="btn-secondary" onclick="resetData()">Restaurar datos originales</button>
+                <button type="button" class="btn-secondary" onclick="exportData()" data-i18n="btn_export">Copiar código actualizado</button>
+                <button type="button" class="btn-secondary" onclick="resetData()" data-i18n="btn_reset">Restaurar datos originales</button>
                 <textarea id="export-box" rows="6" style="margin-top: 0.8rem; display: none; font-family: monospace; font-size: 0.82rem;"></textarea>
             </div>
         </section>
 
-        <!-- SECCIÓN 5: ACTUALIZACIONES (ALPHA v0.6.0 -> BETA v1.2.1) -->
+        <!-- SECCIÓN 5: ACTUALIZACIONES (ALPHA v0.6.0 -> BETA v1.2.3) -->
         <section id="updates" class="section">
             <div class="section-header">
                 <div>
-                    <h2>Actualizaciones (Alpha v0.6.0 — Beta v1.2.1)</h2>
-                    <p>Historial de cambios del proyecto desde la versión Alpha v0.6.0 hasta la Beta v1.2.1.</p>
+                    <h2 data-i18n="updates_title">Actualizaciones (Alpha v0.6.0 — Beta v1.2.3)</h2>
+                    <p data-i18n="updates_subtitle">Historial de cambios del proyecto desde la versión Alpha v0.6.0 hasta la Beta v1.2.3.</p>
                 </div>
+            </div>
+
+            <div class="rules-card">
+                <h3>Beta v1.2.3</h3>
+                <ul>
+                    <li><strong>Top 100 de Towers completado:</strong> Incorporación de los niveles del #51 al #101 con dificultad <em>Horrific</em> y sus respectivos sub-tiers (<em>Mid-High</em>, <em>Mid</em>, <em>Low-Mid</em>).</li>
+                    <li><strong>Main List ampliada al Top 50:</strong> Ahora los primeros 50 puestos de Towers figuran en la <em>Main List</em> y del #51 en adelante pasan a la <em>Legacy List</em>.</li>
+                    <li><strong>Traducción completa ES / EN:</strong> Traducción integral de toda la interfaz, menús, formulario, créditos, historial de actualizaciones y leyendas del perfil al alternar idioma.</li>
+                </ul>
             </div>
 
             <div class="rules-card">
@@ -1869,20 +1879,20 @@
         <section id="credits" class="section">
             <div class="section-header">
                 <div>
-                    <h2>Créditos y Sobre el Proyecto</h2>
-                    <p>Información del proyecto, fuentes de datos y agradecimientos.</p>
+                    <h2 data-i18n="credits_title">Créditos y Sobre el Proyecto</h2>
+                    <p data-i18n="credits_subtitle">Información del proyecto, fuentes de datos y agradecimientos.</p>
                 </div>
             </div>
 
             <div class="credits-card">
-                <p>
-                    <strong>ObbyList</strong> es un proyecto personal e independiente creado con el único objetivo de ofrecer una vista clara, ordenada y detallada del ranking de <em>towers</em>, <em>citadels</em> y <em>tiered obbies</em>, junto con las estadísticas de sus jugadores.
+                <p data-i18n="credits_p1">
+                    ObbyList es un proyecto personal e independiente creado con el único objetivo de ofrecer una vista clara, ordenada y detallada del ranking de towers, citadels y tiered obbies, junto con las estadísticas de sus jugadores.
                 </p>
-                <p>
-                    Sabemos que ya existen listas comunitarias históricas y súper completas como la <strong>TTL (Tiered Tower List)</strong> y la <strong>TCL</strong>, que son el verdadero referente de la comunidad. Este sitio nace simplemente para darle vida a este espacio web a mi manera, sin dejarlo abandonado y aportando una herramienta cómoda para explorar niveles y récords. ¡Ojalá esta comunidad siga creciendo cada vez más y gracias por pasar y apoyar el proyecto!
+                <p data-i18n="credits_p2">
+                    Sabemos que ya existen listas comunitarias históricas y súper completas como la TTL (Tiered Tower List) y la TCL, que son el verdadero referente de la comunidad. Este sitio nace simplemente para darle vida a este espacio web a mi manera, sin dejarlo abandonado y aportando una herramienta cómoda para explorar niveles y récords. ¡Ojalá esta comunidad siga creciendo cada vez más y gracias por pasar y apoyar el proyecto!
                 </p>
 
-                <div class="panel-title" style="margin-top: 1.2rem;">Fuentes y Comunidades de Referencia</div>
+                <div class="panel-title" style="margin-top: 1.2rem;" data-i18n="credits_sources">Fuentes y Comunidades de Referencia</div>
                 <div class="credits-links">
                     <a class="credit-source-link" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener">📊 TTL (Tiered Tower List) ↗</a>
                     <a class="credit-source-link" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener">🏆 TCL (Tiered Citadel List) ↗</a>
@@ -1892,23 +1902,23 @@
                 </div>
 
                 <div class="credits-team-box">
-                    <div>👑 <strong>Creador & Mantenimiento:</strong> Wolfyter (Alejo)</div>
-                    <div>✨ <strong>Asistencia de Desarrollo & Código:</strong> Gemini</div>
+                    <div>👑 <strong data-i18n="credits_creator">Creador & Mantenimiento:</strong> Wolfyter (Alejo)</div>
+                    <div>✨ <strong data-i18n="credits_dev">Asistencia de Desarrollo & Código:</strong> Gemini</div>
                 </div>
 
-                <button class="btn-credits-fancy" onclick="showTab('list', 'tower-main')">← Volver al Ranking</button>
+                <button class="btn-credits-fancy" onclick="showTab('list', 'tower-main')" data-i18n="back_list">← Volver al Ranking</button>
             </div>
         </section>
     </main>
 
     <footer>
-        <button class="btn-credits-fancy" onclick="showTab('updates')">📋 Actualizaciones</button>
-        <button class="btn-credits-fancy" onclick="showTab('credits')">✨ Créditos</button>
+        <button class="btn-credits-fancy" onclick="showTab('updates')" data-i18n="footer_updates">📋 Actualizaciones</button>
+        <button class="btn-credits-fancy" onclick="showTab('credits')" data-i18n="footer_credits">✨ Créditos</button>
     </footer>
 
     <script>
-        // Tower Main List = Top 7; del #8 en adelante = Tower Legacy List
-        const TOWER_MAIN_LIMIT = 25;
+        // Tower Main List = Top 50; del #51 en adelante = Tower Legacy List
+        const TOWER_MAIN_LIMIT = 50;
         // Obby Main List = Top 1 por ahora (Stairway to Heaven #1 Main, Back There Benjamin #2 Legacy)
         const OBBY_MAIN_LIMIT = 1;
 
@@ -1948,12 +1958,26 @@
 
         const translations = {
             es: {
+                dd_tower_main: "Main List (Top 50)",
+                dd_tower_legacy: "Legacy List (#51+)",
+                dd_obby_main: "Main List (Obbys)",
+                dd_obby_legacy: "Legacy List (Obbys)",
+                dd_rules: "Guidelines / Reglas",
+                dd_updates: "Actualizaciones",
+                sub_main: "Main List",
+                sub_legacy: "Legacy List",
                 nav_stats: "Stats Viewer",
                 nav_submit: "Enviar Récord",
                 search_placeholder: "Buscar nivel, creador o verificador...",
                 player_search_placeholder: "Buscar jugador...",
+                clear_search_title: "Limpiar búsqueda",
                 all_tiers: "Todos los Tiers",
+                no_levels_found: "No se encontraron niveles con esos filtros.",
+                no_players_found: "Sin resultados en esta categoría.",
+                mode_global: "Global",
                 editors_desc: "Contacta a cualquiera de los editores si tienes problemas con la lista o quieres sugerir un cambio de puesto.",
+                discord_title: "Discord Oficial",
+                coming_soon: "Coming Soon",
                 back_list: "← Volver al Ranking",
                 level_sheet: "Ficha del nivel",
                 created_by: "Creado por",
@@ -1973,6 +1997,8 @@
                 th_country: "País",
                 th_proof: "Prueba",
                 watch_video: "▶ Ver Video",
+                open_video: "Abrir Video ↗",
+                external_video: "Video externo",
                 no_video: "Sin video",
                 no_link: "Sin link cargado",
                 no_verif_video: "Aún no hay video de verificación registrado para este nivel.",
@@ -1994,6 +2020,10 @@
                 obbys_completed_lbl: "Obbys Completed",
                 towers_verified_lbl: "Towers Verified",
                 obbys_verified_lbl: "Obbys Verified",
+                legend_bold: "Negrita",
+                legend_main: "= Main List",
+                legend_italic: "Cursiva = Legacy",
+                legend_gold: "★ Dorado = Verified",
                 none_word: "Ninguno",
                 rules_title: "Guidelines / Reglas",
                 rules_subtitle: "Normativa obligatoria para que un récord sea aceptado en ObbyList.",
@@ -2010,19 +2040,53 @@
                 submit_title: "Enviar Récord (Simulador & Admin)",
                 submit_subtitle: "Los récords añadidos aquí se envían a revisión. Usa el botón de exportar para actualizar tu archivo HTML.",
                 lbl_user: "Usuario de Roblox:",
+                ph_user: "Ej. NuevoJugador",
                 lbl_discord: "Usuario de Discord (para corroborar identidad):",
+                ph_discord: "Ej. jugador_123",
                 lbl_country: "País:",
                 lbl_level: "Nivel completado (Tower u Obby):",
+                lbl_fps: "FPS utilizados en la run:",
+                ph_fps: "Ej. 60 FPS, 120 FPS, 240 FPS",
                 lbl_video: "Link de YouTube / Medal:",
-                btn_submit_record: "Registrar Récord en la Lista"
+                lbl_raw: "Raw Footage (Link de video sin editar / grabación completa):",
+                btn_submit_record: "Registrar Récord en la Lista",
+                admin_title: "Panel de Administrador (Exportar Datos)",
+                admin_desc: "Cuando pruebes récords nuevos y quieras guardarlos definitivamente en tu web para subirlos a GitHub, haz clic en exportar y reemplaza los bloques defaultTowers y defaultObbysList en tu archivo.",
+                btn_export: "Copiar código actualizado",
+                btn_reset: "Restaurar datos originales",
+                updates_title: "Actualizaciones (Alpha v0.6.0 — Beta v1.2.3)",
+                updates_subtitle: "Historial de cambios del proyecto desde la versión Alpha v0.6.0 hasta la Beta v1.2.3.",
+                credits_title: "Créditos y Sobre el Proyecto",
+                credits_subtitle: "Información del proyecto, fuentes de datos y agradecimientos.",
+                credits_p1: "ObbyList es un proyecto personal e independiente creado con el único objetivo de ofrecer una vista clara, ordenada y detallada del ranking de towers, citadels y tiered obbies, junto con las estadísticas de sus jugadores.",
+                credits_p2: "Sabemos que ya existen listas comunitarias históricas y súper completas como la TTL (Tiered Tower List) y la TCL, que son el verdadero referente de la comunidad. Este sitio nace simplemente para darle vida a este espacio web a mi manera, sin dejarlo abandonado y aportando una herramienta cómoda para explorar niveles y récords. ¡Ojalá esta comunidad siga creciendo cada vez más y gracias por pasar y apoyar el proyecto!",
+                credits_sources: "Fuentes y Comunidades de Referencia",
+                credits_creator: "Creador & Mantenimiento:",
+                credits_dev: "Asistencia de Desarrollo & Código:",
+                footer_updates: "📋 Actualizaciones",
+                footer_credits: "✨ Créditos"
             },
             en: {
+                dd_tower_main: "Main List (Top 50)",
+                dd_tower_legacy: "Legacy List (#51+)",
+                dd_obby_main: "Main List (Obbys)",
+                dd_obby_legacy: "Legacy List (Obbys)",
+                dd_rules: "Guidelines / Rules",
+                dd_updates: "Updates / Changelog",
+                sub_main: "Main List",
+                sub_legacy: "Legacy List",
                 nav_stats: "Stats Viewer",
                 nav_submit: "Submit Record",
                 search_placeholder: "Search level, creator or verifier...",
                 player_search_placeholder: "Search player...",
+                clear_search_title: "Clear search",
                 all_tiers: "All Tiers",
+                no_levels_found: "No levels found matching those filters.",
+                no_players_found: "No results in this category.",
+                mode_global: "Global",
                 editors_desc: "Contact any of the list editors if you have issues with the list or want to suggest a placement change.",
+                discord_title: "Official Discord",
+                coming_soon: "Coming Soon",
                 back_list: "← Back to Ranking",
                 level_sheet: "Level sheet",
                 created_by: "Created by",
@@ -2042,6 +2106,8 @@
                 th_country: "Country",
                 th_proof: "Proof",
                 watch_video: "▶ Watch Video",
+                open_video: "Open Video ↗",
+                external_video: "External video",
                 no_video: "No video",
                 no_link: "No link provided",
                 no_verif_video: "No verification video has been registered for this level yet.",
@@ -2063,6 +2129,10 @@
                 obbys_completed_lbl: "Obbys Completed",
                 towers_verified_lbl: "Towers Verified",
                 obbys_verified_lbl: "Obbys Verified",
+                legend_bold: "Bold",
+                legend_main: "= Main List",
+                legend_italic: "Italic = Legacy",
+                legend_gold: "★ Gold = Verified",
                 none_word: "None",
                 rules_title: "Guidelines / Rules",
                 rules_subtitle: "Mandatory rules for a record to be accepted on ObbyList.",
@@ -2079,11 +2149,31 @@
                 submit_title: "Submit Record (Simulator & Admin)",
                 submit_subtitle: "Records submitted here are sent for review. Use the export button to update your HTML file.",
                 lbl_user: "Roblox Username:",
+                ph_user: "e.g. NewPlayer",
                 lbl_discord: "Discord Username (to verify identity):",
+                ph_discord: "e.g. player_123",
                 lbl_country: "Country:",
                 lbl_level: "Completed Level (Tower or Obby):",
+                lbl_fps: "FPS used during the run:",
+                ph_fps: "e.g. 60 FPS, 120 FPS, 240 FPS",
                 lbl_video: "YouTube / Medal Link:",
-                btn_submit_record: "Submit Record to List"
+                lbl_raw: "Raw Footage (Unedited video / full recording link):",
+                btn_submit_record: "Submit Record to List",
+                admin_title: "Admin Panel (Export Data)",
+                admin_desc: "When you test new records and want to save them permanently to your site for GitHub, click export and replace defaultTowers and defaultObbysList in your file.",
+                btn_export: "Copy updated code",
+                btn_reset: "Restore original data",
+                updates_title: "Updates (Alpha v0.6.0 — Beta v1.2.3)",
+                updates_subtitle: "Project changelog from Alpha v0.6.0 up to Beta v1.2.3.",
+                credits_title: "Credits & About the Project",
+                credits_subtitle: "Project information, data sources and acknowledgments.",
+                credits_p1: "ObbyList is a personal and independent project created with the sole purpose of offering a clear, organized, and detailed view of the towers, citadels, and tiered obbies ranking, along with player statistics.",
+                credits_p2: "We know there are already historic and super complete community lists like the TTL (Tiered Tower List) and TCL, which are the true benchmark of the community. This site was simply born to bring this web space to life in my own way, keeping it active and providing a comfortable tool to explore levels and records. Hopefully this community keeps growing more and more, and thank you for stopping by and supporting the project!",
+                credits_sources: "Reference Sources & Communities",
+                credits_creator: "Creator & Maintenance:",
+                credits_dev: "Development & Code Assistance:",
+                footer_updates: "📋 Updates",
+                footer_credits: "✨ Credits"
             }
         };
 
@@ -2195,7 +2285,7 @@
         }
 
         // =========================================================================
-        // BASE DE DATOS 1: TOWERS (TUS DATOS ACTUALIZADOS)
+        // BASE DE DATOS 1: TOWERS (TOP 101 COMPLETO)
         // =========================================================================
         const defaultTowers = [
             {
@@ -2203,7 +2293,7 @@
                 name: "ToTQFP (Tower of The Quest For Perfection)",
                 creator: "4d9r, bLockerman666",
                 verifier: "Gehadimad",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
                 locationLabel: "Timeless Manor (TEA)",
                 tier: "High-Peak",
                 difficulty: "Unreal",
@@ -2328,7 +2418,12 @@
                 description: "",
                 video: "https://www.youtube.com/watch?v=HxCV-_zrLW0",
                 victors: [
-                    { player: "Gehadimad", country: "USA", video: "" }
+                    { player: "Gehadimad", country: "USA", video: "" },
+                    { player: "Yazmania_1m", country: "", video: "https://www.youtube.com/watch?v=pawq_7eoU68" },
+                    { player: "myfrata", country: "", video: "https://www.youtube.com/watch?v=XzZbv3W4UPo" },
+                    { player: "MonsterIsABlock", country: "", video: "https://youtu.be/MC8urGy4tQQ?t=10499" },
+                    { player: "kkobiboy", country: "", video: "https://www.youtube.com/watch?v=WCIM9jPCDbQ" },
+                    { player: "NotTcc", country: "", video: "https://www.youtube.com/watch?v=pv6qhdDx4ps" }
                 ]
             },
             {
@@ -2395,7 +2490,7 @@
                 name: "ToDG3 (Tower of Dead Grandma 3)",
                 creator: "Various Creators",
                 verifier: "Gehadimad",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
                 locationLabel: "Lag-Free CTT",
                 tier: "Low-Mid",
                 difficulty: "Unreal",
@@ -2479,7 +2574,9 @@
                 victors: [
                     { player: "BlackportTransport", country: "", video: "" },
                     { player: "Purominasa", country: "", video: "https://www.youtube.com/watch?v=q776RVGR224" },
-                    { player: "SkillBoy900", country: "", video: "https://www.youtube.com/watch?v=KWowv9mMofk" }
+                    { player: "SkillBoy900", country: "", video: "https://www.youtube.com/watch?v=KWowv9mMofk" },
+                    { player: "Flrecage", country: "", video: "https://www.youtube.com/watch?v=k3NYLU6fxEE" },
+                    { player: "Carolistic", country: "", video: "https://www.youtube.com/watch?v=OuP46gllCN0" }
                 ]
             },
             {
@@ -2617,7 +2714,40 @@
                     { player: "skitsuna", country: "", video: "" },
                     { player: "henyxl", country: "", video: "https://www.youtube.com/watch?v=Nmucfsseomo&t" },
                     { player: "a6iq1", country: "", video: "https://www.youtube.com/watch?v=jrgvkgzbaMw&t" },
-                    { player: "Durukan2323", country: "", video: "https://www.youtube.com/watch?v=ZIv56RqiVIo&t" }
+                    { player: "Durukan2323", country: "", video: "https://www.youtube.com/watch?v=ZIv56RqiVIo&t" },
+                    { player: "myfrata", country: "", video: "https://www.youtube.com/watch?v=ZM2PGGg0Dr0&t" },
+                    { player: "cvrro", country: "", video: "https://www.youtube.com/watch?v=_ByBD5-wxXQ" },
+                    { player: "greenbean1421", country: "", video: "https://www.youtube.com/watch?v=mXROSr0-QnM" },
+                    { player: "Starjtoh", country: "", video: "https://www.youtube.com/watch?v=5pzATpIy88c&t" },
+                    { player: "Thund3rr", country: "", video: "https://www.youtube.com/watch?v=6GrVoHQP4rA" },
+                    { player: "Gehadimad", country: "", video: "https://www.youtube.com/watch?v=fK63iLEFq-g" },
+                    { player: "Sh4ngr810", country: "", video: "https://www.youtube.com/watch?v=6AIvCkCCUmk" },
+                    { player: "ChillUltralight", country: "", video: "https://www.youtube.com/watch?v=SASGo1e3BEw" },
+                    { player: "exexic", country: "", video: "https://www.youtube.com/watch?v=cuHvr_CYW_Y" },
+                    { player: "ar0zn", country: "", video: "https://www.youtube.com/watch?v=iw5WZQI926Y" },
+                    { player: "SeeRyanplay", country: "", video: "https://www.youtube.com/watch?v=iTUENxGNZk4" },
+                    { player: "AlphaOmegaEpilison", country: "", video: "https://www.youtube.com/watch?v=xhrbmantym4" },
+                    { player: "erykio", country: "", video: "https://www.youtube.com/watch?v=uTWzAkR6pPU" },
+                    { player: "624ok", country: "", video: "https://www.youtube.com/watch?v=4IrZ_C7Otro" },
+                    { player: "ChubbyBubbers", country: "", video: "https://www.youtube.com/watch?v=onO93l1d7Fo" },
+                    { player: "xxxevanplayzgamesxxx", country: "", video: "https://www.youtube.com/watch?v=Ex_C9BR6EwU" },
+                    { player: "asAGAIN", country: "", video: "https://www.youtube.com/watch?v=a93MHVlAnes" },
+                    { player: "alexthealexlol", country: "", video: "https://www.youtube.com/watch?v=ut8bpxm229k" },
+                    { player: "Slicerr", country: "", video: "https://www.youtube.com/watch?v=9GEvmEplq8Y&t" },
+                    { player: "SirOscar", country: "", video: "https://www.youtube.com/watch?v=hZvyDFxvbB8" },
+                    { player: "clowner", country: "", video: "https://www.youtube.com/watch?v=jBlTDvW8FLA&t" },
+                    { player: "Melody Jtoh", country: "", video: "https://www.youtube.com/watch?v=gzSFlHeC184&t" },
+                    { player: "Flrecage", country: "", video: "https://www.youtube.com/watch?v=jAZIbxAmPGY&t" },
+                    { player: "RivRoxq", country: "", video: "https://www.youtube.com/watch?v=e_rVpzru2ac" },
+                    { player: "SkillBoy900", country: "", video: "https://www.youtube.com/watch?v=Y7rroE4jfTk&t" },
+                    { player: "Conraderien", country: "", video: "https://www.youtube.com/watch?v=LSejC2OMmgA&t" },
+                    { player: "MistakennJ", country: "", video: "https://www.youtube.com/watch?v=bmLRCflR9eA" },
+                    { player: "Illumina", country: "", video: "https://www.youtube.com/watch?v=VVUMnBDYmOQ" },
+                    { player: "NxtSp1rit", country: "", video: "https://www.youtube.com/watch?v=zHnAFDt_a5k&t" },
+                    { player: "brianfromsa", country: "", video: "https://www.youtube.com/watch?v=QB_Gh4zsvdc" },
+                    { player: "ViraStarz", country: "", video: "https://www.youtube.com/watch?v=4wMDLWu2Oq8&t" },
+                    { player: "Bikk", country: "", video: "https://www.youtube.com/watch?v=G5rv732bdrg" },
+                    { player: "ShiftTheGamr", country: "", video: "https://www.youtube.com/watch?v=v3JUAUvw6pU" }
                 ]
             },
             {
@@ -2643,7 +2773,7 @@
                 name: "ToEZ (Tower of Everlasting Zenith)",
                 creator: "piejupiter",
                 verifier: "a6iq1",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/84055296476209/Everlasting-Zenith",
                 locationLabel: "Place",
                 tier: "Low",
                 difficulty: "Unreal",
@@ -2671,7 +2801,10 @@
                 description: "",
                 video: "https://www.youtube.com/watch?v=I5QVrxvPaXY",
                 victors: [
-                    { player: "hyperionblades", country: "", video: "" }
+                    { player: "hyperionblades", country: "", video: "" },
+                    { player: "imverygodatobbies", country: "", video: "https://drive.google.com/file/d/1iXbhKE4yEo5ImbuAObfF-OxZhvljoymG/view?usp=drivesdk" },
+                    { player: "x4evv", country: "", video: "https://www.youtube.com/watch?v=z6bVwGiscsI" },
+                    { player: "kkobiboy", country: "", video: "https://www.youtube.com/watch?v=4SKK52WG32w&t" }
                 ]
             },
             {
@@ -2697,7 +2830,7 @@
                 name: "ToMIM (Tower of Maybe In Mumbai)",
                 creator: "Various Creators",
                 verifier: "ChillUltralight",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/83052485504037/Tower-of-Maybe-in-Mumbai",
                 locationLabel: "Place",
                 tier: "Bottom-Low",
                 difficulty: "Unreal",
@@ -2735,7 +2868,7 @@
                 name: "TT (Target Tower)",
                 creator: "Various Creators",
                 verifier: "player0v0",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/92321499934663/Voids-Pique#ropro-quick-play",
                 locationLabel: "Void's Pique",
                 tier: "Bottom-Low",
                 difficulty: "Unreal",
@@ -2902,7 +3035,7 @@
                 name: "CoTFD (Citadel of The Final Destination)",
                 creator: "grand admiral thrawn",
                 verifier: "skitsuna",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/10283991824/Calebs-Soul-Crushing-Domain",
                 locationLabel: "Lush Colosseum (CSCD)",
                 tier: "Peak (12.99)",
                 difficulty: "Horrific",
@@ -2924,7 +3057,7 @@
                 name: "ToDB (Tower of Dense Beauty)",
                 creator: "OrangeBubblyTea, InBetweenSignals",
                 verifier: "InBetweenSignals",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/85700853678887/ToDB",
                 locationLabel: "Place",
                 tier: "High-Peak",
                 difficulty: "Horrific",
@@ -2980,7 +3113,7 @@
                 name: "ToCC (Tower of Computer Crippling)",
                 creator: "Various Creators",
                 verifier: "skitsuna",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/4589295517/Towers-of-Showers",
                 locationLabel: "Jongular Jungle (ToS)",
                 tier: "High-Peak",
                 difficulty: "Horrific",
@@ -3076,7 +3209,7 @@
                 name: "ToBTR (Tower of Breaking Through Restraints)",
                 creator: "brycel50",
                 verifier: "11Eleveth",
-                locationUrl: "",
+                locationUrl: "https://www.roblox.com/es/games/97562658613604/Tower-of-Breaking-Through-Restraints-Revamp",
                 locationLabel: "Place",
                 tier: "High (12.75)",
                 difficulty: "Horrific",
@@ -3144,6 +3277,924 @@
                     { player: "Sander", country: "", video: "https://www.youtube.com/watch?v=KC2aWsONzsE" },
                     { player: "imverygodatobbies", country: "", video: "https://www.youtube.com/watch?v=eQEnQ7jH_po" }
                 ]
+            },
+            {
+                id: 51,
+                name: "ToSQ (Tower of Substantial Quietus)",
+                creator: "kyoko82741, ciel_azulsky",
+                verifier: "joelkoot",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Timeless Manor (TEA)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "April 28, 2025",
+                style: "Classic, Linear",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "joelkoot", country: "", video: "" }
+                ]
+            },
+            {
+                id: 52,
+                name: "ToSA (Tower of Suq Aleumra)",
+                creator: "ijivri, FD0XY",
+                verifier: "Livingonmycouch",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "August 17, 2025",
+                style: "Linear, Client Objects",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Livingonmycouch", country: "", video: "" }
+                ]
+            },
+            {
+                id: 53,
+                name: "ToFW (Tower of Fragmented Wallscape)",
+                creator: "zum3rr",
+                verifier: "SomebodyMG",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "May 29, 2026",
+                style: "Purism, Linear, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "SomebodyMG", country: "", video: "" }
+                ]
+            },
+            {
+                id: 54,
+                name: "ToIG (Tower of Inferno Galore)",
+                creator: "Fauxyde",
+                verifier: "skitsuna",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Timeless Manor (TEA)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "October 9, 2025",
+                style: "Classic",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "skitsuna", country: "", video: "" }
+                ]
+            },
+            {
+                id: 55,
+                name: "ToCI (Tower of Chromatic Inclination)",
+                creator: "ijivri",
+                verifier: "synflower",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Starry Night (TEA)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "March 9, 2026",
+                style: "Client Objects, Design",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "synflower", country: "", video: "" }
+                ]
+            },
+            {
+                id: 56,
+                name: "ToZH (Tower of Zither Harmony)",
+                creator: "zektrixz",
+                verifier: "1brink",
+                locationUrl: "",
+                locationLabel: "Endless Sky (ZToH)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "October 26, 2025",
+                style: "Purism, Linear",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "1brink", country: "", video: "" }
+                ]
+            },
+            {
+                id: 57,
+                name: "ToEV (Tower of Eternal Void)",
+                creator: "Various Creators",
+                verifier: "skitsuna",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Pit of Misery (TEA)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Extremely Long (45+ min.)",
+                verificationDate: "July 24, 2022",
+                style: "Classic, Mixed",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "skitsuna", country: "", video: "" }
+                ]
+            },
+            {
+                id: 58,
+                name: "ToOS (Tower of Overstimulating Simulations)",
+                creator: "Zeeman2006op",
+                verifier: "BayBDawg",
+                locationUrl: "",
+                locationLabel: "Melodic Moon (ZToA)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "September 4, 2026",
+                style: "Client Objects, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "BayBDawg", country: "", video: "" }
+                ]
+            },
+            {
+                id: 59,
+                name: "ToVL (Tower of Vague Luminescence)",
+                creator: "glizzygladiattorrr",
+                verifier: "Truespirit",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Pit of Misery (TEA)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "October 14, 2024",
+                style: "Camera Control",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Truespirit", country: "", video: "" }
+                ]
+            },
+            {
+                id: 60,
+                name: "ToSR (Tower of Spiritual Rise)",
+                creator: "FusionZ_9, zvoidrr",
+                verifier: "a6iq1",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "November 20, 2024",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "a6iq1", country: "", video: "" }
+                ]
+            },
+            {
+                id: 61,
+                name: "ToOD (Tower of Overwhelming Doom)",
+                creator: "Jonyolive",
+                verifier: "a6iq1",
+                locationUrl: "https://www.roblox.com/es/games/118507857702828/Jonyolives-Towers-of-Doom",
+                locationLabel: "Infernal Zone (JToD)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Very Long (30+ min.)",
+                verificationDate: "February 19, 2026",
+                style: "Mixed",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "a6iq1", country: "", video: "" }
+                ]
+            },
+            {
+                id: 62,
+                name: "MT (Minimalist Tower)",
+                creator: "SlashZ4Nub25",
+                verifier: "Egowist",
+                locationUrl: "",
+                locationLabel: "SCCU (Unit 3)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "July 15, 2026",
+                style: "Purism, Linear, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Egowist", country: "", video: "" }
+                ]
+            },
+            {
+                id: 63,
+                name: "ToMoAM (Tower of Mind of A Maniac)",
+                creator: "flowrayss, 1818",
+                verifier: "starryemmie",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "November 1, 2026",
+                style: "Client Objects, Camera Control",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "starryemmie", country: "", video: "" }
+                ]
+            },
+            {
+                id: 64,
+                name: "ToSC (Tower of Splice Construct)",
+                creator: "t_azk",
+                verifier: "vxsya",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "March 20, 2026",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "vxsya", country: "", video: "" }
+                ]
+            },
+            {
+                id: 65,
+                name: "ToED (Tower of Eternal Distress)",
+                creator: "Various Creators",
+                verifier: "SunriseSebastian",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "March 22, 2026",
+                style: "Mixed",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "SunriseSebastian", country: "", video: "" }
+                ]
+            },
+            {
+                id: 66,
+                name: "ToTCD (Tower of The Curve's Desire)",
+                creator: "John Curve",
+                verifier: "bop1783",
+                locationUrl: "https://www.roblox.com/es/games/10283991824/Calebs-Soul-Crushing-Domain",
+                locationLabel: "Scope 2 (CSCD)",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "February 25, 2026",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "bop1783", country: "", video: "" }
+                ]
+            },
+            {
+                id: 67,
+                name: "ToCF (Tower of Compromised Fear)",
+                creator: "As_AGAIN, zkv07",
+                verifier: "imverygodatobbies",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Mid-High",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "May 9, 2025",
+                style: "Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "imverygodatobbies", country: "", video: "" }
+                ]
+            },
+            {
+                id: 68,
+                name: "FYT (Found You Tower)",
+                creator: "eualaa_0, dicey_0",
+                verifier: "DD3985666",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Extremely Short (<5 min.)",
+                verificationDate: "December 13, 2025",
+                style: "Speedrun, Camera Control",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "DD3985666", country: "", video: "" }
+                ]
+            },
+            {
+                id: 69,
+                name: "ToLL (Tower of Lavender Lustre)",
+                creator: "Various Creators",
+                verifier: "MyntExists",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "December 30, 2024",
+                style: "Camera Control, COs",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "MyntExists", country: "", video: "" }
+                ]
+            },
+            {
+                id: 70,
+                name: "ToTRP (Tower of The Roof's Pique)",
+                creator: "xxDuzeRxx",
+                verifier: "BoomSasok",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Pit of Misery (TEA)",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "August 4, 2022",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "BoomSasok", country: "", video: "" }
+                ]
+            },
+            {
+                id: 71,
+                name: "ToIoaL (Tower of Impressions of a Lunatic)",
+                creator: "q2ulohh",
+                verifier: "player0v0",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "September 27, 2025",
+                style: "Purism, Jank",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "player0v0", country: "", video: "" }
+                ]
+            },
+            {
+                id: 72,
+                name: "ToTF (Tower of The Floor)",
+                creator: "tntyxz, Yellow78dog",
+                verifier: "lindsayfairlamb",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Pit of Misery (TEA)",
+                tier: "Mid (12.50)",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "August 5, 2024",
+                style: "Camera Control, Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "lindsayfairlamb", country: "", video: "" }
+                ]
+            },
+            {
+                id: 73,
+                name: "ToSC (Tower of Sinful Calvary)",
+                creator: "2Luckily",
+                verifier: "CTgaming456",
+                locationUrl: "",
+                locationLabel: "Baseplate of Towers (ZToH)",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "October 26, 2025",
+                style: "Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "CTgaming456", country: "", video: "" }
+                ]
+            },
+            {
+                id: 74,
+                name: "ToDCM (Tower of Diabolical Corner Multitude)",
+                creator: "sokol50",
+                verifier: "Ma_arko",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Starry Night (TEA)",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "July 29, 2025",
+                style: "Client Objects, Linear",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Ma_arko", country: "", video: "" }
+                ]
+            },
+            {
+                id: 75,
+                name: "ToDN (Tower of Drifting Nights)",
+                creator: "Various Creators",
+                verifier: "ChillUltralight",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "July 27, 2025",
+                style: "Linear, Client Objects",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "ChillUltralight", country: "", video: "" }
+                ]
+            },
+            {
+                id: 76,
+                name: "ToDA (Tower of Disjointed Alliance)",
+                creator: "squeeker1049, xSatreme",
+                verifier: "Squeker",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "August 28, 2025",
+                style: "Client Objects",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Squeker", country: "", video: "" }
+                ]
+            },
+            {
+                id: 77,
+                name: "SS (Sans Steeple)",
+                creator: "ciel_azulsky",
+                verifier: "ChillUltralight",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Timeless Manor (TEA)",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "March 1, 2025",
+                style: "Purism, Classic",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "ChillUltralight", country: "", video: "" }
+                ]
+            },
+            {
+                id: 78,
+                name: "NT (Nvidia Tower)",
+                creator: "brainstqrminq",
+                verifier: "tinenderman",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "August 17, 2024",
+                style: "Client Objects, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "tinenderman", country: "", video: "" }
+                ]
+            },
+            {
+                id: 79,
+                name: "ToFH (Tower of Flowing Haze)",
+                creator: "koreadwrc",
+                verifier: "imverygodatobbies",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "October 28, 2025",
+                style: "Camera Control, Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "imverygodatobbies", country: "", video: "" }
+                ]
+            },
+            {
+                id: 80,
+                name: "ToWC (Tower of Weird Core)",
+                creator: "ScorpioexLOLez, DD3985666",
+                verifier: "myfrata",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "January 8, 2025",
+                style: "Camera Control, Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "myfrata", country: "", video: "" }
+                ]
+            },
+            {
+                id: 81,
+                name: "ToVD (Tower of Vellichor Dust)",
+                creator: "L0_T4",
+                verifier: "k3nny",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "September 21, 2026",
+                style: "Camera Control",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "k3nny", country: "", video: "" }
+                ]
+            },
+            {
+                id: 82,
+                name: "ToRV (Tower of Reborn Vertigo)",
+                creator: "Fokil4",
+                verifier: "FIreCage",
+                locationUrl: "",
+                locationLabel: "Spot 3 (AHoSCT)",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Very Long (30+ min.)",
+                verificationDate: "November 2, 2025",
+                style: "Purism, Linear",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "FIreCage", country: "", video: "" }
+                ]
+            },
+            {
+                id: 83,
+                name: "SoD (Steeple of Daze)",
+                creator: "Nosav",
+                verifier: "ChubbyBubbers",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Timeless Manor (TEA)",
+                tier: "Mid",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "November 10, 2024",
+                style: "Purism, Linear",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "ChubbyBubbers", country: "", video: "" }
+                ]
+            },
+            {
+                id: 84,
+                name: "SoNB (Steeple of Nilly Bob)",
+                creator: "bLockerman666",
+                verifier: "Gehadimad",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Extremely Short (<5 min.)",
+                verificationDate: "October 5, 2024",
+                style: "Purism, Technical, Jank",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Gehadimad", country: "", video: "" }
+                ]
+            },
+            {
+                id: 85,
+                name: "ToPR (Tower of Prismal Radiance)",
+                creator: "glizzygladiattorrr, liu06",
+                verifier: "Truespirit",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "August 10, 2024",
+                style: "Client Objects",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Truespirit", country: "", video: "" }
+                ]
+            },
+            {
+                id: 86,
+                name: "ToEJ (Tower of Exhausting Journey)",
+                creator: "Horny frieza",
+                verifier: "FIreCage",
+                locationUrl: "",
+                locationLabel: "Spot 1 (AHoSCT)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Very Long (30+ min.)",
+                verificationDate: "October 26, 2025",
+                style: "long",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "FIreCage", country: "", video: "" }
+                ]
+            },
+            {
+                id: 87,
+                name: "SoT (Steeple of Transcendence)",
+                creator: "Darkness_OfTheVo1d",
+                verifier: "bgydan",
+                locationUrl: "",
+                locationLabel: "Spot 5 (AHoSCT)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "August 22, 2025",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "bgydan", country: "", video: "" }
+                ]
+            },
+            {
+                id: 88,
+                name: "ToLLttF (Tower of Living Life to the Fullest)",
+                creator: "SwetZ8",
+                verifier: "Corruptism",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Very Long (30+ min.)",
+                verificationDate: "May 2, 2026",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Corruptism", country: "", video: "" }
+                ]
+            },
+            {
+                id: 89,
+                name: "ToDTO (Tower of Descending Towards Oblivion)",
+                creator: "Various Creators",
+                verifier: "ex_0tical",
+                locationUrl: "https://www.roblox.com/es/games/18603968759/Community-Top-Towers",
+                locationLabel: "Lag-Free CTT",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Extremely Long (45+ min.)",
+                verificationDate: "October 16, 2025",
+                style: "Mixed",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "ex_0tical", country: "", video: "" }
+                ]
+            },
+            {
+                id: 90,
+                name: "ToVC (Tower of Vynn Crael)",
+                creator: "Zenythal",
+                verifier: "hyperionblades",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "February 28, 2026",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "hyperionblades", country: "", video: "" }
+                ]
+            },
+            {
+                id: 91,
+                name: "ToTSTL (Tower of The Sky's The Limit)",
+                creator: "1I1LaSeR1I1",
+                verifier: "bop1783",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Final Horizon (TEA)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "July 17, 2024",
+                style: "Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "bop1783", country: "", video: "" }
+                ]
+            },
+            {
+                id: 92,
+                name: "ToQD (Tower of Quite Devious)",
+                creator: "tojma07",
+                verifier: "ZePlayerSlayer",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "The Eternal Abyss",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Moderate (15+ min.)",
+                verificationDate: "July 21, 2024",
+                style: "Linear, Technical, Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "ZePlayerSlayer", country: "", video: "" }
+                ]
+            },
+            {
+                id: 93,
+                name: "ToOO (Tower of Overhanging Obstacles)",
+                creator: "eazonoo",
+                verifier: "xxDuzeRxx",
+                locationUrl: "",
+                locationLabel: "Spot 2S (AHoSCT)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "October 2, 2025",
+                style: "Purism, Jank, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "eazonoo", country: "", video: "" }
+                ]
+            },
+            {
+                id: 94,
+                name: "ToQS (Tower of Quiescent Spiralism)",
+                creator: "zum3rr, N143_YT",
+                verifier: "N143_YT",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "June 19, 2026",
+                style: "Mixed",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "N143_YT", country: "", video: "" }
+                ]
+            },
+            {
+                id: 95,
+                name: "SoCCRS (Steeple of Cha Cha Real Smooth)",
+                creator: "Moloch & Baal",
+                verifier: "Moloch & Baal",
+                locationUrl: "",
+                locationLabel: "Place",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Very Short (5+ min.)",
+                verificationDate: "August 2, 2025",
+                style: "Client Objects, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Moloch & Baal", country: "", video: "" }
+                ]
+            },
+            {
+                id: 96,
+                name: "ToTV (Tower of The Void)",
+                creator: "zeeman2006op, burningdryice",
+                verifier: "Ailerox",
+                locationUrl: "",
+                locationLabel: "Abandoned Manor (AHoSCT)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Long (20+ min.)",
+                verificationDate: "July 6, 2026",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Ailerox", country: "", video: "" }
+                ]
+            },
+            {
+                id: 97,
+                name: "ToVV (Tower of Vital Valiance)",
+                creator: "Nerve2X",
+                verifier: "bgydan",
+                locationUrl: "",
+                locationLabel: "N/A",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "August 18, 2025",
+                style: "Mixed",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "Nerve2X", country: "", video: "" }
+                ]
+            },
+            {
+                id: 98,
+                name: "ToED (Tower of Eternal Doom)",
+                creator: "mrgamingpotato1",
+                verifier: "bop1783",
+                locationUrl: "",
+                locationLabel: "Ring 5 (PToH)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "January 18, 2025",
+                style: "Purism",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "mrgamingpotato1", country: "", video: "" }
+                ]
+            },
+            {
+                id: 99,
+                name: "ToLP (Tower of Lucas Penteado)",
+                creator: "Helena_16xx, liu06",
+                verifier: "tinenderman",
+                locationUrl: "https://www.roblox.com/es/games/15873244701/The-Eternal-Abyss",
+                locationLabel: "Pit of Misery (TEA)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "November 26, 2023",
+                style: "Purism, Technical",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "tinenderman", country: "", video: "" }
+                ]
+            },
+            {
+                id: 100,
+                name: "GP (Goodbye, Puppy!)",
+                creator: "7All7",
+                verifier: "jarofjam_14",
+                locationUrl: "",
+                locationLabel: "Plate 14 (TBP)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "July 8, 2026",
+                style: "whipping shit in a kettle",
+                description: "",
+                video: "",
+                victors: [
+                    { player: "jarofjam_14", country: "", video: "" }
+                ]
+            },
+            {
+                id: 101,
+                name: "CT (Corner Tower)",
+                creator: "OrangeBubblyTea, InBetweenSignals",
+                verifier: "InBetweenSignals",
+                locationUrl: "",
+                locationLabel: "Plate 14 (TBP)",
+                tier: "Low-Mid",
+                difficulty: "Horrific",
+                duration: "Short (10+ min.)",
+                verificationDate: "July 8, 2026",
+                style: "whipping shit in a kettle",
+                description: "",
+                video: "https://www.youtube.com/watch?v=lg5AIM72EzE",
+                victors: [
+                    { player: "InBetweenSignals", country: "", video: "" }
+                ]
             }
         ];
 
@@ -3185,8 +4236,8 @@
             }
         ];
 
-        let towers = JSON.parse(localStorage.getItem('obbylist_towers_v121')) || JSON.parse(JSON.stringify(defaultTowers));
-        let obbysList = JSON.parse(localStorage.getItem('obbylist_obbys_v121')) || JSON.parse(JSON.stringify(defaultObbysList));
+        let towers = JSON.parse(localStorage.getItem('obbylist_towers_v123')) || JSON.parse(JSON.stringify(defaultTowers));
+        let obbysList = JSON.parse(localStorage.getItem('obbylist_obbys_v123')) || JSON.parse(JSON.stringify(defaultObbysList));
 
         // Modos posibles: 'tower-main' | 'tower-legacy' | 'obby-main' | 'obby-legacy'
         let currentListMode = 'tower-main';
@@ -3195,8 +4246,8 @@
         let selectedPlayerName = null;
 
         function saveToStorage() {
-            localStorage.setItem('obbylist_towers_v121', JSON.stringify(towers));
-            localStorage.setItem('obbylist_obbys_v121', JSON.stringify(obbysList));
+            localStorage.setItem('obbylist_towers_v123', JSON.stringify(towers));
+            localStorage.setItem('obbylist_obbys_v123', JSON.stringify(obbysList));
         }
 
         const MAX_POINTS_RANK = 100;
@@ -3205,7 +4256,7 @@
             if (rank < 1 || rank > MAX_POINTS_RANK) {
                 return 0;
             }
-            return Math.round(500 * Math.pow(0.98, rank - 1) * 100) / 100;
+            return Math.round(500 * Math.pow(0.94, rank - 1) * 100) / 100;
         }
 
         function isPlaceholderPlayer(name) {
@@ -3340,7 +4391,7 @@
                     thumbHTML =
                         '<div class="thumb-placeholder">' +
                             '<span>🎬</span>' +
-                            'Sin video' +
+                            t('no_video') +
                         '</div>';
                 }
 
@@ -3374,7 +4425,7 @@
             });
 
             if (container.innerHTML === '') {
-                container.innerHTML = '<div class="panel-box" style="text-align:center;color:var(--text-muted);">No se encontraron niveles con esos filtros.</div>';
+                container.innerHTML = '<div class="panel-box" style="text-align:center;color:var(--text-muted);">' + t('no_levels_found') + '</div>';
             }
         }
 
@@ -3409,8 +4460,8 @@
             } else if (videoSource) {
                 videoHTML =
                     '<div class="level-no-video-box">' +
-                        '<p>Video externo</p>' +
-                        '<a class="record-video-btn" href="' + videoSource + '" target="_blank">Abrir Video ↗</a>' +
+                        '<p>' + t('external_video') + '</p>' +
+                        '<a class="record-video-btn" href="' + videoSource + '" target="_blank">' + t('open_video') + '</a>' +
                     '</div>';
             } else {
                 videoHTML =
@@ -3717,7 +4768,7 @@
 
             const searchTerm = document.getElementById('playerSearchInput').value.toLowerCase();
             const countryFilter = document.getElementById('countryFilterSelect').value;
-            const modeTag = statsLeaderboardMode === 'tower' ? 'Towers' : (statsLeaderboardMode === 'obby' ? 'Obbys' : 'Global');
+            const modeTag = statsLeaderboardMode === 'tower' ? 'Towers' : (statsLeaderboardMode === 'obby' ? 'Obbys' : t('mode_global'));
 
             document.getElementById('stats-header-title').textContent =
                 countryFilter === 'ALL'
@@ -3757,7 +4808,7 @@
             });
 
             if (filteredPlayers.length === 0) {
-                sidebar.innerHTML = '<div style="padding:1rem;color:var(--text-muted);font-size:0.88rem;">Sin resultados en esta categoría.</div>';
+                sidebar.innerHTML = '<div style="padding:1rem;color:var(--text-muted);font-size:0.88rem;">' + t('no_players_found') + '</div>';
             }
         }
 
@@ -3825,7 +4876,7 @@
                 : '<p>' + t('none_word') + '</p>';
 
             const activeScore = getPlayerPointsForMode(player, statsLeaderboardMode);
-            const modeLabel = statsLeaderboardMode === 'tower' ? 'Tower' : (statsLeaderboardMode === 'obby' ? 'Obby' : 'Global');
+            const modeLabel = statsLeaderboardMode === 'tower' ? 'Tower' : (statsLeaderboardMode === 'obby' ? 'Obby' : t('mode_global'));
 
             panel.innerHTML =
                 '<div class="profile-hero-header">' +
@@ -3868,9 +4919,9 @@
                 '</div>' +
 
                 '<div class="profile-legend">' +
-                    '<span><strong>Negrita</strong> = Main List</span>' +
-                    '<span style="font-style:italic;">Cursiva = Legacy</span>' +
-                    '<span style="color:var(--gold);">★ Dorado = Verified</span>' +
+                    '<span><strong>' + t('legend_bold') + '</strong> ' + t('legend_main') + '</span>' +
+                    '<span style="font-style:italic;">' + t('legend_italic') + '</span>' +
+                    '<span style="color:var(--gold);">' + t('legend_gold') + '</span>' +
                 '</div>' +
 
                 '<div class="profile-section-block">' +
@@ -3907,6 +4958,7 @@
         function changeLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('obbylist_lang', lang);
+            document.documentElement.lang = lang;
 
             const langSelect = document.getElementById('langSelect');
             if (langSelect) langSelect.value = lang;
@@ -3921,6 +4973,18 @@
 
             const playerSearchInput = document.getElementById('playerSearchInput');
             if (playerSearchInput) playerSearchInput.placeholder = t('player_search_placeholder');
+
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            if (clearSearchBtn) clearSearchBtn.title = t('clear_search_title');
+
+            const playerNameInput = document.getElementById('playerName');
+            if (playerNameInput) playerNameInput.placeholder = t('ph_user');
+
+            const playerDiscordInput = document.getElementById('playerDiscord');
+            if (playerDiscordInput) playerDiscordInput.placeholder = t('ph_discord');
+
+            const playerFpsInput = document.getElementById('playerFps');
+            if (playerFpsInput) playerFpsInput.placeholder = t('ph_fps');
 
             updateFilterOptions();
             renderList();
@@ -3952,20 +5016,24 @@
             if (!targetItem) return;
 
             if (!videoUrl) {
-                alertBox.textContent = '⚠️ Debes incluir el enlace del video (YouTube/Medal) para verificar el récord.';
+                alertBox.textContent = currentLang === 'en'
+                    ? '⚠️ You must include the video link (YouTube/Medal) to verify the record.'
+                    : '⚠️ Debes incluir el enlace del video (YouTube/Medal) para verificar el récord.';
                 alertBox.style.display = 'block';
                 return;
             }
 
             if (!SUBMIT_API_URL) {
                 const catLabel = catKey === 'obby' ? 'Obby' : 'Tower';
-                alertBox.textContent = 'ℹ️ Récord preparado para ' + playerName + ' (Discord: ' + playerDiscord + ' • FPS: ' + playerFps + ') en [' + catLabel + '] ' + targetItem.name + '. Conecta tu endpoint en Render (SUBMIT_API_URL) para enviarlo a Discord.';
+                alertBox.textContent = currentLang === 'en'
+                    ? 'ℹ️ Record prepared for ' + playerName + ' (Discord: ' + playerDiscord + ' • FPS: ' + playerFps + ') on [' + catLabel + '] ' + targetItem.name + '. Connect your Render endpoint (SUBMIT_API_URL) to send it to Discord.'
+                    : 'ℹ️ Récord preparado para ' + playerName + ' (Discord: ' + playerDiscord + ' • FPS: ' + playerFps + ') en [' + catLabel + '] ' + targetItem.name + '. Conecta tu endpoint en Render (SUBMIT_API_URL) para enviarlo a Discord.';
                 alertBox.style.display = 'block';
                 return;
             }
 
             try {
-                alertBox.textContent = '⏳ Enviando récord a revisión...';
+                alertBox.textContent = currentLang === 'en' ? '⏳ Submitting record for review...' : '⏳ Enviando récord a revisión...';
                 alertBox.style.display = 'block';
 
                 const response = await fetch(SUBMIT_API_URL, {
@@ -3985,13 +5053,15 @@
                 });
 
                 if (response.ok) {
-                    alertBox.textContent = '✅ ¡Récord enviado con éxito! Un moderador revisará tu video pronto.';
+                    alertBox.textContent = currentLang === 'en'
+                        ? '✅ Record submitted successfully! A moderator will review your video soon.'
+                        : '✅ ¡Récord enviado con éxito! Un moderador revisará tu video pronto.';
                     this.reset();
                 } else {
-                    alertBox.textContent = '❌ Error al enviar el récord.';
+                    alertBox.textContent = currentLang === 'en' ? '❌ Error submitting record.' : '❌ Error al enviar el récord.';
                 }
             } catch (error) {
-                alertBox.textContent = '❌ Error de conexión al contactar con el servidor.';
+                alertBox.textContent = currentLang === 'en' ? '❌ Connection error while contacting the server.' : '❌ Error de conexión al contactar con el servidor.';
             }
         });
 
@@ -4003,13 +5073,18 @@
                 'const defaultObbysList = ' + JSON.stringify(obbysList, null, 4) + ';';
             box.select();
             document.execCommand('copy');
-            alert('✅ Código copiado al portapapeles. Pégalo reemplazando defaultTowers y defaultObbysList en tu archivo HTML.');
+            alert(currentLang === 'en'
+                ? '✅ Code copied to clipboard. Paste it replacing defaultTowers and defaultObbysList in your HTML file.'
+                : '✅ Código copiado al portapapeles. Pégalo reemplazando defaultTowers y defaultObbysList en tu archivo HTML.');
         }
 
         function resetData() {
-            if (confirm('¿Seguro que quieres borrar los récords simulados y volver a los datos originales?')) {
-                localStorage.removeItem('obbylist_towers_v121');
-                localStorage.removeItem('obbylist_obbys_v121');
+            const msg = currentLang === 'en'
+                ? 'Are you sure you want to delete simulated records and restore original data?'
+                : '¿Seguro que quieres borrar los récords simulados y volver a los datos originales?';
+            if (confirm(msg)) {
+                localStorage.removeItem('obbylist_towers_v123');
+                localStorage.removeItem('obbylist_obbys_v123');
                 towers = JSON.parse(JSON.stringify(defaultTowers));
                 obbysList = JSON.parse(JSON.stringify(defaultObbysList));
                 selectedPlayerName = null;
