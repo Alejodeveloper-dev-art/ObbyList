@@ -10,7 +10,6 @@
     <title>ObbyList - Ranking Tiered Obbies & Towers</title>
     <link rel="canonical" href="https://alejodeveloper-dev-art.github.io/ObbyList/"/>
 
-    
     <style>
         :root {
             --bg-dark: #121417;
@@ -491,6 +490,20 @@
             font-size: 0.74rem;
             font-weight: 800;
         }
+        .diff-tier-18 { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+        .diff-tier-17 { background: rgba(156, 163, 175, 0.2); color: #d1d5db; border: 1px solid #9ca3af; }
+        .diff-tier-16 { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+        .diff-tier-15 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid #38bdf8; }
+        .diff-tier-14 { background: rgba(29, 78, 216, 0.28); color: #93c5fd; border: 1px solid #1d4ed8; }
+        .diff-tier-13 { background: rgba(203, 213, 225, 0.2); color: #e2e8f0; border: 1px solid #cbd5e1; }
+
+        .level-hero-box.glow-tier-18 { --diff-glow-color: rgba(34, 197, 94, 0.36); --diff-border-color: rgba(74, 222, 128, 0.55); }
+        .level-hero-box.glow-tier-17 { --diff-glow-color: rgba(156, 163, 175, 0.30); --diff-border-color: rgba(209, 213, 219, 0.5); }
+        .level-hero-box.glow-tier-16 { --diff-glow-color: rgba(239, 68, 68, 0.36); --diff-border-color: rgba(248, 113, 113, 0.55); }
+        .level-hero-box.glow-tier-15 { --diff-glow-color: rgba(56, 189, 248, 0.34); --diff-border-color: rgba(125, 211, 252, 0.55); }
+        .level-hero-box.glow-tier-14 { --diff-glow-color: rgba(29, 78, 216, 0.42); --diff-border-color: rgba(147, 197, 253, 0.55); }
+        .level-hero-box.glow-tier-13 { --diff-glow-color: rgba(203, 213, 225, 0.28); --diff-border-color: rgba(226, 232, 240, 0.5); }
+        
         .diff-insane { background: rgba(0, 0, 255, 0.22); color: #809fff; border: 1px solid #0000ff; }
         .diff-extreme { background: rgba(0, 136, 255, 0.2); color: #66b8ff; border: 1px solid #0088ff; }
         .diff-terrifying { background: rgba(0, 255, 255, 0.16); color: #5ce6e6; border: 1px solid #00ffff; }
@@ -1923,7 +1936,7 @@
         // Tower Main List = Top 50; del #51 en adelante = Tower Legacy List
         const TOWER_MAIN_LIMIT = 50;
         // Obby Main List = Top 1 por ahora (Stairway to Heaven #1 Main, Back There Benjamin #2 Legacy)
-        const OBBY_MAIN_LIMIT = 1;
+        const OBBY_MAIN_LIMIT = 25;
 
         const TOWER_FILTER_OPTIONS = [
             "Unreal",
@@ -2248,44 +2261,47 @@
         }
 
         function getDifficultyBadgeHTML(difficultyName) {
-            if (!difficultyName) return '';
-            const d = difficultyName.toLowerCase();
-            let cls = 'diff-insane';
-            if (d.includes('unreal')) cls = 'diff-unreal';
-            else if (d.includes('horrific')) cls = 'diff-horrific';
-            else if (d.includes('catastrophic')) cls = 'diff-catastrophic';
-            else if (d.includes('terrifying')) cls = 'diff-terrifying';
-            else if (d.includes('extreme')) cls = 'diff-extreme';
-            else if (d.includes('insane')) cls = 'diff-insane';
+    if (!difficultyName) return '';
+    const d = difficultyName.toLowerCase().trim();
+    let cls = 'diff-insane';
 
-            return '<span class="diff-badge ' + cls + '">' + difficultyName + '</span>';
-        }
+    if (d.includes('tier 18')) cls = 'diff-tier-18';
+    else if (d.includes('tier 17')) cls = 'diff-tier-17';
+    else if (d.includes('tier 16')) cls = 'diff-tier-16';
+    else if (d.includes('tier 15')) cls = 'diff-tier-15';
+    else if (d.includes('tier 14')) cls = 'diff-tier-14';
+    else if (d.includes('tier 13')) cls = 'diff-tier-13';
+    else if (d.includes('unreal')) cls = 'diff-unreal';
+    else if (d.includes('horrific')) cls = 'diff-horrific';
+    else if (d.includes('catastrophic')) cls = 'diff-catastrophic';
+    else if (d.includes('terrifying')) cls = 'diff-terrifying';
+    else if (d.includes('extreme')) cls = 'diff-extreme';
+    else if (d.includes('insane')) cls = 'diff-insane';
 
-        function getLevelGlowConfig(difficultyName) {
-            if (!difficultyName) {
-                return { cls: '', animate: false, ambientRgba: 'rgba(59, 130, 246, 0.08)' };
-            }
-            const d = difficultyName.toLowerCase();
-            if (d.includes('unreal')) {
-                return { cls: 'glow-unreal', animate: true, ambientRgba: 'rgba(138, 43, 226, 0.14)' };
-            }
-            if (d.includes('horrific')) {
-                return { cls: 'glow-horrific', animate: true, ambientRgba: 'rgba(150, 150, 255, 0.12)' };
-            }
-            if (d.includes('catastrophic')) {
-                return { cls: 'glow-catastrophic', animate: false, ambientRgba: 'rgba(255, 255, 255, 0.08)' };
-            }
-            if (d.includes('terrifying')) {
-                return { cls: 'glow-terrifying', animate: false, ambientRgba: 'rgba(0, 255, 255, 0.09)' };
-            }
-            if (d.includes('extreme')) {
-                return { cls: 'glow-extreme', animate: false, ambientRgba: 'rgba(0, 136, 255, 0.10)' };
-            }
-            if (d.includes('insane')) {
-                return { cls: 'glow-insane', animate: false, ambientRgba: 'rgba(0, 68, 255, 0.10)' };
-            }
-            return { cls: '', animate: false, ambientRgba: 'rgba(59, 130, 246, 0.08)' };
-        }
+    return '<span class="diff-badge ' + cls + '">' + difficultyName + '</span>';
+}
+
+function getLevelGlowConfig(difficultyName) {
+    if (!difficultyName) {
+        return { cls: '', animate: false, ambientRgba: 'rgba(59, 130, 246, 0.08)' };
+    }
+    const d = difficultyName.toLowerCase().trim();
+
+    if (d.includes('tier 18')) return { cls: 'glow-tier-18', animate: true, ambientRgba: 'rgba(34, 197, 94, 0.11)' };
+    if (d.includes('tier 17')) return { cls: 'glow-tier-17', animate: false, ambientRgba: 'rgba(156, 163, 175, 0.09)' };
+    if (d.includes('tier 16')) return { cls: 'glow-tier-16', animate: false, ambientRgba: 'rgba(239, 68, 68, 0.11)' };
+    if (d.includes('tier 15')) return { cls: 'glow-tier-15', animate: false, ambientRgba: 'rgba(56, 189, 248, 0.10)' };
+    if (d.includes('tier 14')) return { cls: 'glow-tier-14', animate: false, ambientRgba: 'rgba(29, 78, 216, 0.12)' };
+    if (d.includes('tier 13')) return { cls: 'glow-tier-13', animate: false, ambientRgba: 'rgba(203, 213, 225, 0.08)' };
+    if (d.includes('unreal')) return { cls: 'glow-unreal', animate: true, ambientRgba: 'rgba(138, 43, 226, 0.14)' };
+    if (d.includes('horrific')) return { cls: 'glow-horrific', animate: true, ambientRgba: 'rgba(150, 150, 255, 0.12)' };
+    if (d.includes('catastrophic')) return { cls: 'glow-catastrophic', animate: false, ambientRgba: 'rgba(255, 255, 255, 0.08)' };
+    if (d.includes('terrifying')) return { cls: 'glow-terrifying', animate: false, ambientRgba: 'rgba(0, 255, 255, 0.09)' };
+    if (d.includes('extreme')) return { cls: 'glow-extreme', animate: false, ambientRgba: 'rgba(0, 136, 255, 0.10)' };
+    if (d.includes('insane')) return { cls: 'glow-insane', animate: false, ambientRgba: 'rgba(0, 68, 255, 0.10)' };
+
+    return { cls: '', animate: false, ambientRgba: 'rgba(59, 130, 246, 0.08)' };
+}
 
         // =========================================================================
         // BASE DE DATOS 1: TOWERS (TOP 101 COMPLETO)
@@ -4584,39 +4600,587 @@
         // BASE DE DATOS 2: OBBYS (EJEMPLOS INICIALES)
         // =========================================================================
         const defaultObbysList = [
-            {
-                id: 101,
-                name: "Stairway to Heaven",
-                creator: "Por completar",
-                verifier: "Por completar",
-                locationUrl: "",
-                locationLabel: "Roblox Place",
-                tier: "High-Peak",
-                difficulty: "Unreal",
-                duration: "-",
-                verificationDate: "-",
-                style: "Tiered Obby",
-                description: "Ejemplo inicial en Obbys Main List. Edita los datos de creador, verificador, video y victors cuando quieras.",
-                video: "",
-                victors: []
-            },
-            {
-                id: 102,
-                name: "Back There Benjamin",
-                creator: "Por completar",
-                verifier: "Por completar",
-                locationUrl: "",
-                locationLabel: "Roblox Place",
-                tier: "Mid",
-                difficulty: "Extreme",
-                duration: "-",
-                verificationDate: "-",
-                style: "Tiered Obby",
-                description: "Ejemplo inicial en Obbys Legacy List. Edita los datos de creador, verificador, video y victors cuando quieras.",
-                video: "",
-                victors: []
-            }
-        ];
+    {
+        id: 334,
+        name: "Stairway to Heaven",
+        creator: "Various creators",
+        verifier: "BoomSasok",
+        locationUrl: "",
+        locationLabel: "Own Place",
+        tier: "Tier 18 • Low",
+        difficulty: "Tier 18",
+        duration: "Very Long (15-30 minutes)",
+        verificationDate: "April 11, 2025",
+        style: "Various",
+        description: "",
+        video: "",
+        victors: [
+            { player: "BoomSasok", country: "", video: "" }
+        ]
+    },
+    {
+        id: 335,
+        name: "Fol (Hardcore)",
+        creator: "SYLVERSTROBE666",
+        verifier: "QUBE_NIK",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • High-Peak",
+        difficulty: "Tier 17",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "January 31, 2026",
+        style: "Jank/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "QUBE_NIK", country: "", video: "" }
+        ]
+    },
+    {
+        id: 336,
+        name: "Back there Benjamin",
+        creator: "Various creators",
+        verifier: "BoomSasok",
+        locationUrl: "",
+        locationLabel: "Practise Pls",
+        tier: "Tier 17 • High-Peak",
+        difficulty: "Tier 17",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "July 16, 2023",
+        style: "Linear/Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "BoomSasok", country: "", video: "" }
+        ]
+    },
+    {
+        id: 337,
+        name: "i l l u s i o n a r y",
+        creator: "Various Creators",
+        verifier: "Skumper",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • High-Peak",
+        difficulty: "Tier 17",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "August 17, 2026",
+        style: "Linear",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Skumper", country: "", video: "" }
+        ]
+    },
+    {
+        id: 338,
+        name: "Sharp Mint (Mint Skies: Hardcore)",
+        creator: "IceNsalt",
+        verifier: "MonsterIsABlock",
+        locationUrl: "",
+        locationLabel: "IceNsalt's Practice Lobby",
+        tier: "Tier 17 • High",
+        difficulty: "Tier 17",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "January 25, 2024",
+        style: "Consistency/Jank/Low Roof/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "MonsterIsABlock", country: "", video: "" }
+        ]
+    },
+    {
+        id: 339,
+        name: "Space Angel (Divine Delusion: Hardcore)",
+        creator: "SYLVERSTROBE666",
+        verifier: "Kuki_Show",
+        locationUrl: "",
+        locationLabel: "Own Place",
+        tier: "Tier 17 • High",
+        difficulty: "Tier 17",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "Apr 2, 2026",
+        style: "Jank",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Kuki_Show", country: "", video: "" }
+        ]
+    },
+    {
+        id: 340,
+        name: "Emi Nubu (Anata wa Horobimasu: Hardcore)",
+        creator: "Crimzenith",
+        verifier: "BoomSasok",
+        locationUrl: "",
+        locationLabel: "Own Place",
+        tier: "Tier 17 • High",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "March 16, 2023",
+        style: "Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "BoomSasok", country: "", video: "" }
+        ]
+    },
+    {
+        id: 341,
+        name: "Kekkai Tenkai (Kekkai: Hardcore)",
+        creator: "Sakuszo",
+        verifier: "bop1783",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Mid-High",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "May 7, 2026",
+        style: "Linear/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "bop1783", country: "", video: "" }
+        ]
+    },
+    {
+        id: 342,
+        name: "pour a hole in this fractious world",
+        creator: "K1ndaConfused",
+        verifier: "Kuki_Show",
+        locationUrl: "",
+        locationLabel: "K1ndaConfused's Practice Lobby",
+        tier: "Tier 17 • Mid-High",
+        difficulty: "Horrific",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "February 25, 2026",
+        style: "Jank/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Kuki_Show", country: "", video: "" }
+        ]
+    },
+    {
+        id: 343,
+        name: "Sepuluh",
+        creator: "vipsem",
+        verifier: "etm_s",
+        locationUrl: "",
+        locationLabel: "vipsem's Practice Lobby",
+        tier: "Tier 17 • Mid-High",
+        difficulty: "Horrific",
+        duration: "Very Long (15-30 minutes)",
+        verificationDate: "August 23, 2023",
+        style: "Mixed",
+        description: "",
+        video: "",
+        victors: [
+            { player: "etm_s", country: "", video: "" }
+        ]
+    },
+    {
+        id: 344,
+        name: "Novac: Restricted",
+        creator: "mrgamingpotato1",
+        verifier: "Jankeration",
+        locationUrl: "",
+        locationLabel: "Practise Pls",
+        tier: "Tier 17 • Mid-High",
+        difficulty: "Horrific",
+        duration: "Very Long (15-30 minutes)",
+        verificationDate: "June 7, 2026",
+        style: "Jank",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Jankeration", country: "", video: "" }
+        ]
+    },
+    {
+        id: 345,
+        name: "Trek from the Void (Enigmatic Void: Hardcore)",
+        creator: "IceNsalt",
+        verifier: "user_hapy",
+        locationUrl: "",
+        locationLabel: "IceNsalt's Practice Lobby",
+        tier: "Tier 17 • Mid",
+        difficulty: "Horrific",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "February 26, 2022",
+        style: "Jank/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "user_hapy", country: "", video: "" }
+        ]
+    },
+    {
+        id: 346,
+        name: "Cosmic Soot (Astral Constellations: Hardcore)",
+        creator: "Kuki_Show, Aspectreee",
+        verifier: "ObbyBoi435",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Mid",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "August 19, 2025",
+        style: "Jank",
+        description: "",
+        video: "",
+        victors: [
+            { player: "ObbyBoi435", country: "", video: "" }
+        ]
+    },
+    {
+        id: 347,
+        name: "Thornshade",
+        creator: "ecotism",
+        verifier: "Skumper",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Mid",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "July 7, 2026",
+        style: "Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Skumper", country: "", video: "" }
+        ]
+    },
+    {
+        id: 348,
+        name: "Ultimate sky-high squeezemaster climbing",
+        creator: "sokol50",
+        verifier: "qm0209",
+        locationUrl: "",
+        locationLabel: "sokol50's Practice Place",
+        tier: "Tier 17 • Mid",
+        difficulty: "Horrific",
+        duration: "Very Short (under 1 minute)",
+        verificationDate: "August 8, 2026",
+        style: "Linear/Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "qm0209", country: "", video: "" }
+        ]
+    },
+    {
+        id: 349,
+        name: "towero f gunga ginga",
+        creator: "Undistanced",
+        verifier: "BoomSasok",
+        locationUrl: "",
+        locationLabel: "Practise Pls",
+        tier: "Tier 17 • Low-Mid",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "September 10, 2023",
+        style: "Linear/ Technical/Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "BoomSasok", country: "", video: "" }
+        ]
+    },
+    {
+        id: 350,
+        name: "Stargazing",
+        creator: "ScorpioexLOLez",
+        verifier: "FD0XY",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low-Mid",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "June 10, 2025",
+        style: "Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "FD0XY", country: "", video: "" }
+        ]
+    },
+    {
+        id: 351,
+        name: "Deaf to all but the Song",
+        creator: "cycllx",
+        verifier: "Kuki_Show",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low-Mid",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "August 17, 2026",
+        style: "Jank/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Kuki_Show", country: "", video: "" }
+        ]
+    },
+    {
+        id: 352,
+        name: "Fol",
+        creator: "SYLVERSTROBE666",
+        verifier: "olivernilsson07",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low-Mid",
+        difficulty: "Horrific",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "October 18, 2025",
+        style: "Jank/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "olivernilsson07", country: "", video: "" }
+        ]
+    },
+    {
+        id: 353,
+        name: "KNEEL.",
+        creator: "Crimzenith",
+        verifier: "Andrei B",
+        locationUrl: "",
+        locationLabel: "Practice Pls",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "December 13, 2025",
+        style: "Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Andrei B", country: "", video: "" }
+        ]
+    },
+    {
+        id: 354,
+        name: "Dogflinging",
+        creator: "elite20222, whitherjesse",
+        verifier: "Kuki_Show",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "August 3, 2026",
+        style: "Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Kuki_Show", country: "", video: "" }
+        ]
+    },
+    {
+        id: 355,
+        name: "Elegance",
+        creator: "Regionality",
+        verifier: "bop1783",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "September 7, 2022",
+        style: "Linear/Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "bop1783", country: "", video: "" }
+        ]
+    },
+    {
+        id: 356,
+        name: "Scorched Tundra",
+        creator: "ecotism, gui21cm",
+        verifier: "imverygodatobbies",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "February 7, 2026",
+        style: "Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "imverygodatobbies", country: "", video: "" }
+        ]
+    },
+    {
+        id: 357,
+        name: "Chalcedony",
+        creator: "tntyxz, Yellow78Dog",
+        verifier: "Wesleytjes",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Long (7-15 minutes)",
+        verificationDate: "June 7, 2026",
+        style: "Various",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Wesleytjes", country: "", video: "" }
+        ]
+    },
+    {
+        id: 358,
+        name: "The Conquering (Hardcore)",
+        creator: "Crimzenith",
+        verifier: "etm_s",
+        locationUrl: "",
+        locationLabel: "Practise Pls",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "June 9, 2024",
+        style: "Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "etm_s", country: "", video: "" }
+        ]
+    },
+    {
+        id: 359,
+        name: "SNOW OBBY",
+        creator: "vipsem",
+        verifier: "TaRRaRPooP",
+        locationUrl: "",
+        locationLabel: "vipsem's Practice Lobby",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "January 23, 2026",
+        style: "Linear",
+        description: "",
+        video: "",
+        victors: [
+            { player: "TaRRaRPooP", country: "", video: "" }
+        ]
+    },
+    {
+        id: 360,
+        name: "LOLGATE",
+        creator: "Werlibr7",
+        verifier: "8seny",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "August 3, 2025",
+        style: "Glitchtech",
+        description: "",
+        video: "",
+        victors: [
+            { player: "8seny", country: "", video: "" }
+        ]
+    },
+    {
+        id: 361,
+        name: "Dignity",
+        creator: "8seny",
+        verifier: "8seny",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "June 21, 2026",
+        style: "Glitchtech",
+        description: "",
+        video: "",
+        victors: [
+            { player: "8seny", country: "", video: "" }
+        ]
+    },
+    {
+        id: 362,
+        name: "Agent Cola's Fury",
+        creator: "geymanlolbanging",
+        verifier: "etm_s",
+        locationUrl: "",
+        locationLabel: "Practise Pls",
+        tier: "Tier 17 • Low",
+        difficulty: "Horrific",
+        duration: "Very Short (under 1 minute)",
+        verificationDate: "July 10, 2024",
+        style: "Linear",
+        description: "",
+        video: "",
+        victors: [
+            { player: "etm_s", country: "", video: "" }
+        ]
+    },
+    {
+        id: 363,
+        name: "balance of power",
+        creator: "ecotism",
+        verifier: "warioshomas100",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Bottom-Low",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "January 29, 2026",
+        style: "Camera Control",
+        description: "",
+        video: "",
+        victors: [
+            { player: "warioshomas100", country: "", video: "" }
+        ]
+    },
+    {
+        id: 364,
+        name: "Ira",
+        creator: "SYLVERSTROBE666",
+        verifier: "Wesleytjes",
+        locationUrl: "",
+        locationLabel: "Own place",
+        tier: "Tier 17 • Bottom-Low",
+        difficulty: "Horrific",
+        duration: "Moderate (3-7 minutes)",
+        verificationDate: "December 21, 2025",
+        style: "Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "Wesleytjes", country: "", video: "" }
+        ]
+    },
+    {
+        id: 365,
+        name: "Divine Delusion",
+        creator: "SYLVERSTROBE666",
+        verifier: "XxBuTteryPooPxX",
+        locationUrl: "",
+        locationLabel: "SYLVERSTROBE666's Practice Lobby",
+        tier: "Tier 17 • Bottom-Low",
+        difficulty: "Horrific",
+        duration: "Short (1-3 minutes)",
+        verificationDate: "September 12, 2021",
+        style: "Jank/Technical",
+        description: "",
+        video: "",
+        victors: [
+            { player: "XxBuTteryPooPxX", country: "", video: "" }
+        ]
+    }
+];
+
+
+
+        
 
         let towers = JSON.parse(localStorage.getItem('obbylist_towers_v123')) || JSON.parse(JSON.stringify(defaultTowers));
         let obbysList = JSON.parse(localStorage.getItem('obbylist_obbys_v123')) || JSON.parse(JSON.stringify(defaultObbysList));
